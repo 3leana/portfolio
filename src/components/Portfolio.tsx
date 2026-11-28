@@ -1,342 +1,367 @@
-import { useState, useEffect, useRef } from 'react';
-import { Mail, ExternalLink, Github, Linkedin } from 'lucide-react';
-import portrait from "../images/portrait.png";
+import { useState, type CSSProperties } from 'react';
+import { ArrowLeft, ArrowRight, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
+import portrait from '../images/portrait.png';
+
+type Section = 'home' | 'about' | 'projects' | 'experience' | 'contact';
+
+const sectionOrder: Section[] = ['home', 'about', 'experience', 'projects', 'contact'];
+
+const tabs: Array<{ id: Section; label: string; color: string }> = [
+  { id: 'home', label: 'Home', color: '#E8EBED' },
+  { id: 'about', label: 'About', color: '#F7E5A4' },
+  { id: 'experience', label: 'Experience', color: '#B9D8C2' },
+  { id: 'projects', label: 'Projects', color: '#F5C4A5' },
+  { id: 'contact', label: 'Contact', color: '#B8D7EA' },
+];
+
+const skills = {
+  Languages: ['JavaScript', 'Python', 'C / C++', 'SQL', 'HTML / CSS'],
+  Frameworks: ['React', 'Next.js', 'Node.js', 'Express', 'REST APIs'],
+  'Databases & Cloud': ['MySQL', 'MongoDB', 'Supabase', 'AWS EC2', 'AWS ECS', 'DynamoDB', 'AWS S3'],
+  'DevOps & Tools': ['Git', 'Docker', 'Jest', 'Linux', 'CI/CD', 'GitHub Actions', 'QA'],
+};
+
+const projects = [
+  {
+    title: 'ChefAI - AI-Powered Recipe Recommendation Chatbot',
+    date: 'March 2025',
+    description: 'An AI-powered application that generates personalized recipe suggestions based on ingredients provided through conversational interaction.',
+    tech: ['React', 'Node.js', 'Express', 'OpenAI API', 'JavaScript', 'CSS'],
+    link: 'https://github.com/snehamrzn/chef-ai',
+    impact: [
+      'Delivered an end-to-end AI-powered application in a hackathon environment.',
+      'Improved usability through interactive recipe cards and dynamic filtering.',
+      'Demonstrated practical integration of LLMs into a consumer-facing web app.',
+    ],
+  },
+  {
+    title: 'Astron - B2B Construction Project Management Platform',
+    date: 'March 2024',
+    description: 'A web-based platform designed to centralize planning, tracking, and collaboration for construction and renovation projects.',
+    tech: ['React', 'Node.js', 'Express', 'REST API', 'Figma'],
+    link: 'https://github.com/ssaha001/astron-ui',
+    impact: [
+      'Developed frontend features using React and connected application functionality through REST APIs.',
+      'Designed project management interfaces to organize progress, materials, and workforce planning.',
+      'Reached finalist status at the Housing Crisis Hackathon.',
+    ],
+  },
+];
 
 export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState('home');
-  const sectionsRef = useRef<{ [key: string]: HTMLElement | null }>({});
+  const [activeSection, setActiveSection] = useState<Section>('home');
 
-  const scrollToSection = (sectionId: string) => {
-    const element = sectionsRef.current[sectionId];
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const spiralLoops = Array.from({ length: 12 }, (_, index) => index);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-      for (const section of sections) {
-        const element = sectionsRef.current[section];
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section === 'projects' ? 'contact' : section);
-            break;
-          }
-        }
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const projects = [
-    {
-      title: "ChefAI - AI-Powered Recipe Recommendation Chatbot",
-      date: "March 2025",
-      description: "Built a full-stack AI-driven web application that generates personalized recipes based on user-selected ingredients and preferences.",
-      tech: ["React", "Node.js", "Express", "OpenAI API", "JavaScript", "CSS"],
-      impact: [
-        <>Delivered an <strong>end-to-end AI-powered application</strong> in a hackathon environment.</>,
-        <>Improved usability through <strong>interactive recipe cards</strong> and dynamic filtering.</>,
-        <>Demonstrated practical integration of <strong>LLMs</strong> into a consumer-facing web app.</>
-      ],
-      link: "https://github.com/snehamrzn/chef-ai"
-      },
-    {
-      title: "Astron - B2B Construction Project Management Platform",
-      date: "March 2024",
-      description: "Led development of a web-based platform to centralize planning, tracking, and collaboration for construction and renovation projects.",
-      tech: ["React", "Node.js", "Express", "REST API", "Figma"],
-      impact: [
-        <><strong>Finalist</strong> at the Housing Crisis Hackathon for an innovative B2B solution.</>,
-        <>Improved visibility into project <strong> progress, materials and workforce planning</strong></>,
-        <>Demonstrated <strong>team leadership</strong> and end-to-end product delivery</>
-      ],
-      link: "https://github.com/ssaha001/astron-ui"
-    }
-  ];
-
-  const skills = {
-    "Languages": ["JavaScript", "Python", "C / C++", "SQL", "HTML / CSS"],
-    "Frameworks": ["React", "Next.js", "Node.js", "Express", "REST APIs"],
-    "Databases and cloud": ["MySQL", "MongoDB/Supabase", "AWS EC2", "ECS", "DynamoDB", "S3"],
-    "DevOps and tools": ["Git", "Docker", "Jest", "Linux", "CI/CD", "GitHub Actions", "QA"]
-  };
-
-  return (
-    <div
-      className="relative min-h-screen bg-[#F8F5F0] text-[#2C2416]"
-    >
-      {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-40 bg-[#F8F5F0]/95 backdrop-blur-sm border-b border-[#D4CFC8]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-10 py-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
-          <button
-            onClick={() => scrollToSection('home')}
-            className="text-base tracking-widest uppercase font-bold text-[#2C2416]"
-          >
-            Eleana Mita
-          </button>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-7">
-            {['home', 'about', 'skills', 'contact'].map((section) => (
-              <button
-                key={section}
-                onClick={() => scrollToSection(section)}
-                className={`text-xs uppercase tracking-widest transition-colors ${
-                  activeSection === section
-                    ? 'text-[#D4AF37]'
-                    : 'text-[#2C2416] hover:text-[#D4AF37]'
-                }`}
-              >
-                {section}
-              </button>
-            ))}
+  const renderContent = () => {
+    if (activeSection === 'home') {
+      return (
+        <div className="home-layout">
+          <div className="portrait-wrap">
+            <img src={portrait} alt="Eleana Mita" className="portrait" />
+            <span className="annotation portrait-annotation">always exploring something new</span>
           </div>
-        </div>
-      </nav>
 
-      {/* HERO */}
-      <section
-        ref={(el) => { sectionsRef.current['home'] = el; }}
-        className="pt-28 sm:pt-32 pb-16 px-5 sm:px-10"
-      >
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_240px] gap-10 items-start">
-          <div className="flex flex-col gap-5 order-2 md:order-1">
-            <p className="text-xs uppercase tracking-widest text-[#9C9080]">Software developer student</p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal text-[#2C2416] leading-tight">
-              Eleana<br />
-              <span className="text-[#B8966E]">Mita</span>
-            </h1>
-            <p className="text-sm text-[#6B5C4A] leading-relaxed max-w-md">
-              Passionate about turning ideas into working software and tackling tricky problems.
-              Currently on co-op at SSP POS. In my downtime I am usually looking for another puzzle to start,
-              trying out a new baking recipe, or exploring local patisseries.
+          <div className="intro">
+            <p className="section-kicker">Software Development Student</p>
+            <button className="name-button" onClick={() => setActiveSection('home')} aria-label="Return to introduction">
+              Eleana Mita
+            </button>
+            <p className="intro-copy">
+              Hi, I'm Eleana! I'm a Software Development student who enjoys turning ideas into working software,
+              solving technical problems, and exploring new technologies.
             </p>
-            <div className="flex flex-wrap gap-3 mt-1">
-              <button
-                onClick={() => scrollToSection('projects')}
-                className="px-5 py-2 bg-[#B8966E] text-[#F8F5F0] text-xs tracking-wide rounded-sm hover:bg-[#A07D58] transition-colors"
-              >
-                View my work
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="px-5 py-2 border border-[#B8966E] text-[#2C2416] text-xs tracking-wide rounded-sm hover:bg-[#F0E8DC] transition-colors"
-              >
-                Get in touch
-              </button>
-            </div>
-          </div>
-          <div className="mt-2 order-1 md:order-2">
-            <div className="w-[200px] h-[300px] sm:w-[240px] sm:h-[360px] rounded overflow-hidden border border-[#B8966E] mx-auto md:mx-0">
-              <img src={portrait} alt="Eleana Mita" className="w-full h-full object-cover" />
+            <p className="personal-detail">
+              Usually working on another project, experimenting with code, or exploring local patisseries.
+            </p>
+            <div className="social-links">
+              <a href="https://github.com/3leana" target="_blank" rel="noopener noreferrer">
+                <Github size={17} aria-hidden="true" />
+                GitHub
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+              <a href="https://linkedin.com/in/eleana-mita" target="_blank" rel="noopener noreferrer">
+                <Linkedin size={17} aria-hidden="true" />
+                LinkedIn
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      );
+    }
 
-      {/* ABOUT */}
-      <section
-        ref={(el) => { sectionsRef.current['about'] = el; }}
-        className="py-14 px-5 sm:px-10"
-      >
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-6">About me</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+    if (activeSection === 'about') {
+      return (
+        <div className="section-content about-layout">
+          <header className="section-heading">
             <div>
-              <h2 className="text-2xl font-normal text-[#2C2416] leading-snug mb-4">
-                Full-stack developer with a focus on{' '}
-                <span className="text-[#B8966E]">building things right.</span>
-              </h2>
-              <p className="text-sm text-[#5C4E3E] leading-relaxed">
-                <br/>
-                 During my co-op at SSP POS
-                I contribute to <strong className="text-[#2C2416] font-semibold">Next.js front-end development</strong> and standardize{' '}
-                <strong className="text-[#2C2416] font-semibold">CI/CD pipelines with GitHub Actions</strong> across the company's full
-                product suite.
-                <br/>
-                <br/>
-                I've also <strong className="text-[#2C2416] font-semibold">led a team of 7 developers</strong> as IT
-                Coordinator for the Seneca Hackathon and shipped a{' '}
-                <strong className="text-[#2C2416] font-semibold">registration management portal & a marketing website end-to-end</strong> under tight time constraints.
-              </p>
+              <p className="section-kicker">A little context</p>
+              <h1>About me</h1>
             </div>
-            <div className="flex flex-col gap-5">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-1">Education</p>
-                <p className="text-sm text-[#2C2416]">Honours Bachelor of Technology - Software Development</p>
-                <p className="text-xs text-[#B8966E] mt-1">Expected graduation: Aug 2027</p>
-                <p className="text-xs text-[#9C9080] leading-relaxed">
-                  Seneca Polytechnic, Toronto, ON<br />
-                </p>
-              </div>
-              <div className="border-t border-[#D4CFC8]" />
-              <div>
-                <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-1">Experience</p>
-                <p className="text-sm text-[#2C2416]">Full-Stack and DevOps Co-op @ SSP POS</p>
-                <p className="text-xs text-[#B8966E] mt-1 mb-2">May 2026 - present</p>
-                <div className="flex flex-col gap-1">
-                  {[
-                    "Contributed to Next.js features and bug fixes across 5+ active web applications.",
-                    "Built an automated release pipeline using GitHub Actions that publishes versioned MSI installers to AWS S3 on every new release.",
-                    "Published a new app to the Google Play Store, handling store setup, asset configuration, and content policy compliance."
-                  ].map((b, i) => (
-                    <p key={i} className="text-xs text-[#5C4E3E] leading-relaxed pl-3 relative before:content-['-'] before:absolute before:left-0 before:text-[#B8966E]">
-                      {b}
-                    </p>
-                  ))}
-                </div>
-              </div>
+            <span className="annotation">A little about me.</span>
+          </header>
+
+          <p className="about-intro">
+            I enjoy building full-stack products, working with cloud technologies, and exploring practical ways to integrate AI into useful software.
+          </p>
+
+          <div className="education-block">
+            <p className="entry-label">Education</p>
+            <h2>Honours Bachelor of Technology</h2>
+            <p className="education-program">Software Development</p>
+            <p className="entry-title">Seneca Polytechnic</p>
+            <p className="entry-meta">Expected graduation: August 2027</p>
+          </div>
+
+          <div className="interests-block">
+            <p className="entry-label">Areas of interest</p>
+            <div className="tag-list interest-tags">
+              {['Full-Stack Development', 'Cloud & DevOps', 'AI Integration', 'Software Automation'].map((interest) => (
+                <span className="interest-tag" key={interest}>{interest}</span>
+              ))}
             </div>
           </div>
 
-          {/* VOLUNTEERING */}
-          <div className="mt-10 border-t border-[#D4CFC8] pt-8">
-            <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-6">Volunteering</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {[
-                {
-                  role: "Director of IT",
-                  org: "Seneca Hackathon 2026 - Volunteer",
-                  date: "March - April 2026",
-                  bullets: [
-                    "Leading cross-functional collaboration between IT, organizers, and faculty to align technical delivery with event goals.",
-                    "Communicating progress daily and ensuring platform decisions reflect all departments."
-                  ]
-                },
-                {
-                  role: "IT Coordinator",
-                  org: "Seneca Hackathon 2026 - Volunteer",
-                  date: "February - March 2026",
-                  bullets: [
-                    "Coordinated 7 developers across database, backend, and frontend streams.",
-                    "Reviewed implementation work and resolved blockers across all technical workstreams."
-                  ]
-                }
-              ].map((v, i) => (
-                <div key={i}>
-                  <p className="text-sm text-[#2C2416]">{v.role}</p>
-                  <p className="text-xs text-[#B8966E] mt-0.5">{v.org}</p>
-                  <p className="text-xs text-[#9C9080] mb-2">{v.date}</p>
-                  {v.bullets.map((b, j) => (
-                    <p key={j} className="text-xs text-[#5C4E3E] leading-relaxed pl-3 relative before:content-['-'] before:absolute before:left-0 before:text-[#B8966E] mb-1">
-                      {b}
-                    </p>
-                  ))}
+          <div className="skills-block">
+            <p className="entry-label">Skills</p>
+            <div className="skill-grid">
+              {Object.entries(skills).map(([category, items]) => (
+                <div className="skill-category" key={category}>
+                  <h3>{category}</h3>
+                  <div className="tag-list">
+                    {items.map((skill) => (
+                      <span className="skill-tag" key={skill}>{skill}</span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      );
+    }
 
-      {/* SKILLS */}
-      <section
-        ref={(el) => { sectionsRef.current['skills'] = el; }}
-        className="py-14 px-5 sm:px-10"
-      >
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-6">Skills and technologies</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {Object.entries(skills).map(([cat, items]) => (
-              <div key={cat}>
-                <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-3">{cat}</p>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-xs text-[#2C2416] border border-[#B8966E] px-3 py-1 rounded"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    if (activeSection === 'projects') {
+      return (
+        <div className="section-content">
+          <header className="section-heading">
+            <div>
+              <p className="section-kicker">Selected work</p>
+              <h1>Projects</h1>
+            </div>
+            <span className="annotation">Ideas become projects</span>
+          </header>
 
-      {/* PROJECTS */}
-      <section
-        ref={(el) => { sectionsRef.current['projects'] = el; }}
-        className="py-14 px-5 sm:px-10"
-      >
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-[#B8966E] mb-6">Selected projects</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {projects.map((project, idx) => (
-              <div key={idx} className="bg-white border border-[#D4CFC8] rounded p-6 flex flex-col gap-3">
-                <p className="text-xs text-[#B8966E] tracking-wide">{project.date}</p>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-[#2C2416] border-b border-[#D4CFC8] pb-1 hover:text-[#B8966E] hover:border-[#B8966E] transition-colors flex items-center gap-1"
-                >
-                  {project.title}
-                  <ExternalLink className="w-3 h-3 opacity-50" />
-                </a>
-                <p className="text-xs text-[#7A6C5E] leading-relaxed">{project.description}</p>
-                <div className="flex flex-col gap-1">
-                  {project.impact.map((item, i) => (
-                    <p key={i} className="text-xs text-[#5C4E3E] leading-relaxed pl-3 relative before:content-['-'] before:absolute before:left-0 before:text-[#B8966E]">
-                      {item}
-                    </p>
-                  ))}
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className="project-card" key={project.title}>
+                <div className="project-card-heading">
+                  <p className="entry-meta">{project.date}</p>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>
+                    <Github size={17} aria-hidden="true" />
+                    <span>GitHub</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
                 </div>
-                <div className="flex flex-wrap gap-1.5 mt-1">
+                <h2>{project.title}</h2>
+                <p className="project-description">{project.description}</p>
+                <ul className="achievement-list">
+                  {project.impact.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="tag-list project-tags">
                   {project.tech.map((tech) => (
-                    <span key={tech} className="text-xs text-[#2C2416] border border-[#B8966E] px-2 py-0.5 rounded">
-                      {tech}
-                    </span>
+                    <span className="tech-tag" key={tech}>{tech}</span>
                   ))}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
-      </section>
+      );
+    }
 
-      {/* CONTACT */}
-      <section
-        ref={(el) => { sectionsRef.current['contact'] = el; }}
-        className="bg-[#2C2416] py-14 px-5 sm:px-10"
-      >
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h2 className="text-2xl font-normal text-[#F8F5F0] mb-3">Let's connect</h2>
-            <p className="text-xs text-[#8C7A5E] leading-relaxed">
-              Currently looking for software developer co-ops for Winter 2027. Always happy to connect over projects, ideas, or tech.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <a href="mailto:mita.eleana@gmail.com" className="flex items-center gap-3 p-3 border border-[#4A3C2A] rounded-sm text-xs text-[#C4A882] hover:border-[#B8966E] transition-colors">
-              <Mail className="w-4 h-4 text-[#B8966E]" />
-              mita.eleana@gmail.com
-            </a>
-            <a href="https://github.com/3leana" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 border border-[#4A3C2A] rounded-sm text-xs text-[#C4A882] hover:border-[#B8966E] transition-colors">
-              <Github className="w-4 h-4 text-[#B8966E]" />
-              github.com/3leana
-            </a>
-            <a href="https://linkedin.com/in/eleana-mita" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 border border-[#4A3C2A] rounded-sm text-xs text-[#C4A882] hover:border-[#B8966E] transition-colors">
-              <Linkedin className="w-4 h-4 text-[#B8966E]" />
-              linkedin.com/in/eleana-mita
-            </a>
+    if (activeSection === 'experience') {
+      return (
+        <div className="section-content">
+          <header className="section-heading">
+            <div className="work-experience">
+              <p className="section-kicker">Where I've contributed</p>
+              <h1>Work Experience</h1>
+            </div>
+          </header>
+
+          <div className="experience-columns">
+            <article className="timeline-entry ssp-entry">
+              <div className="timeline-marker" />
+              <div className="timeline-date">May 2026 - August 2026</div>
+              <div>
+                <p className="entry-label">SSP POS</p>
+                <h2>Full-Stack Software Engineer (Co-op)</h2>
+                <ul className="experience-list">
+                  <li>Contributed to Next.js features and bug fixes across 5+ active web applications.</li>
+                  <li>Worked on CI/CD automation and release pipelines using GitHub Actions.</li>
+                  <li>Built an automated release pipeline with PyInstaller and AWS S3 to package and publish Windows application builds.</li>
+                  <li>Contributed to Python tooling and Android application testing.</li>
+                  <li>Worked on deployment pipeline improvements and software quality.</li>
+                </ul>
+              </div>
+            </article>
+
+            <section className="hackathon-entry" aria-labelledby="hackathon-heading">
+              <div>
+                <p className="entry-label">Volunteer experience</p>
+                <h2 id="hackathon-heading">Seneca Hackathon 2026</h2>
+              </div>
+              <div className="role-timeline">
+                <article className="role-entry">
+                  <div className="role-marker" />
+                  <p className="timeline-date">February 2026 - March 2026</p>
+                  <h3>IT Coordinator</h3>
+                  <ul className="experience-list">
+                    <li>Coordinated a 7-person development team.</li>
+                    <li>Worked with event leadership to translate requirements into technical tasks.</li>
+                  </ul>
+                </article>
+                <article className="role-entry">
+                  <div className="role-marker" />
+                  <p className="timeline-date">March 2026 - April 2026</p>
+                  <h3>IT Director & Coordinator</h3>
+                  <ul className="experience-list">
+                    <li>Contributed to a registration management portal supporting 300+ participants.</li>
+                    <li>Helped replace manual Excel-based registration workflows.</li>
+                    <li>Contributed to delivery of the registration portal and marketing website.</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
+      );
+    }
 
-      <footer className="border-t border-[#3A2E1E] bg-[#2C2416] py-6 px-10">
-        <div className="max-w-5xl mx-auto flex justify-between items-center text-xs text-[#6B5C4A]">
-          <p>2026 Eleana Mita. Built with React and TypeScript.</p>
-          <a href="https://github.com/3leana/portfolio" target="_blank" rel="noopener noreferrer" className="hover:text-[#B8966E] transition-colors">
+    return (
+      <div className="section-content contact-layout">
+        <header className="section-heading">
+          <div>
+            <p className="section-kicker">Say hello</p>
+            <h1>Let's connect</h1>
+          </div>
+        </header>
+        <div className="contact-copy">
+          <p>
+            Currently exploring Winter 2027 software development co-op opportunities.
+            Feel free to reach out!
+          </p>
+          <div className="contact-links">
+            <a href="mailto:mita.eleana@gmail.com">
+              <Mail size={18} aria-hidden="true" />
+              <span>
+                <small>Email</small>
+                mita.eleana@gmail.com
+              </span>
+            </a>
+            <a href="https://github.com/3leana" target="_blank" rel="noopener noreferrer">
+              <Github size={18} aria-hidden="true" />
+              <span>
+                <small>GitHub</small>
+                github.com/3leana
+              </span>
+            </a>
+            <a href="https://linkedin.com/in/eleana-mita" target="_blank" rel="noopener noreferrer">
+              <Linkedin size={18} aria-hidden="true" />
+              <span>
+                <small>LinkedIn</small>
+                linkedin.com/in/eleana-mita
+              </span>
+            </a>
+          </div>
+          <a
+            className="source-link"
+            href="https://github.com/3leana/portfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={16} aria-hidden="true" />
             View source code
+            <ExternalLink size={12} aria-hidden="true" />
           </a>
         </div>
-      </footer>
-    </div>
+        <span className="annotation contact-annotation">Hope to hear from you!</span>
+      </div>
+    );
+  };
+
+  return (
+    <main className="portfolio-shell">
+      <header className="portfolio-heading">
+        <span className="portfolio-heading-name">Eleana Mita</span>
+        <span className="portfolio-heading-role">Software Development · Portfolio</span>
+      </header>
+      <div className="notebook-stage">
+        <nav className="divider-tabs" aria-label="Portfolio sections">
+          {tabs.map((tab, index) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`divider-tab tab-${tab.id} ${activeSection === tab.id ? 'active' : ''}`}
+              style={{
+                '--tab-color': tab.color,
+                '--tab-index': index,
+              } as CSSProperties}
+              aria-current={activeSection === tab.id ? 'page' : undefined}
+              onClick={() => setActiveSection(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="spiral-binding" aria-hidden="true">
+          {spiralLoops.map((loop) => (
+            <span className="spiral-loop" key={loop}>
+              <i />
+            </span>
+          ))}
+        </div>
+
+        <article className="notebook-page" key={activeSection}>
+          <button className="page-brand" type="button" onClick={() => setActiveSection('home')}>
+            EM
+          </button>
+          <div className="page-number">Page {String(sectionOrder.indexOf(activeSection) + 1).padStart(2, '0')}</div>
+          <div className="page-content">
+            <div className="page-body">
+              {renderContent()}
+            </div>
+            <nav className="page-pagination" aria-label="Page navigation">
+              {(() => {
+                const currentIndex = sectionOrder.indexOf(activeSection);
+                const previous = sectionOrder[currentIndex - 1];
+                const next = sectionOrder[currentIndex + 1];
+                return (
+                  <>
+                    {previous ? (
+                      <button type="button" onClick={() => setActiveSection(previous)}>
+                        <ArrowLeft size={15} aria-hidden="true" />
+                        {tabs.find((tab) => tab.id === previous)?.label}
+                      </button>
+                    ) : <span className="pagination-edge">Start</span>}
+                    {next ? (
+                      <button type="button" onClick={() => setActiveSection(next)}>
+                        {tabs.find((tab) => tab.id === next)?.label}
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </button>
+                    ) : <span className="pagination-edge">End</span>}
+                  </>
+                );
+              })()}
+            </nav>
+          </div>
+        </article>
+      </div>
+    </main>
   );
 }
