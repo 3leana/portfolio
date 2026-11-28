@@ -36,7 +36,7 @@ a {
   align-items: center;
   justify-content: flex-start;
   gap: 16px;
-  padding: 20px 114px 32px 62px;
+  padding: 10px 114px 32px 62px;
   background:
     radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72), transparent 38%),
     #F1F1EF;
@@ -69,7 +69,7 @@ a {
 .notebook-stage {
   position: relative;
   width: min(1040px, calc(100vw - 200px));
-  min-height: 570px;
+  height: 740px;
   isolation: isolate;
 }
 
@@ -99,7 +99,7 @@ a {
 .notebook-page {
   position: relative;
   z-index: 3;
-  min-height: 570px;
+  height: 100%;
   border: 1px solid #E0E0E0;
   border-radius: 12px;
   overflow: hidden;
@@ -152,7 +152,7 @@ a:focus-visible {
 }
 
 .page-content {
-  min-height: 570px;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 56px 66px 40px 68px;
@@ -160,6 +160,7 @@ a:focus-visible {
 
 .page-body {
   flex: 1;
+  min-height: 0;
 }
 
 .page-pagination {
@@ -835,7 +836,7 @@ a:focus-visible {
   .notebook-stage,
   .notebook-page,
   .page-content {
-    min-height: 620px;
+    height: 860px;
   }
 
   .notebook-stage {
@@ -912,7 +913,7 @@ a:focus-visible {
 
   .notebook-stage {
     width: 100%;
-    min-height: 0;
+    height: 1120px;
   }
 
   .notebook-stage::before,
@@ -921,11 +922,11 @@ a:focus-visible {
   }
 
   .notebook-page {
-    min-height: 700px;
+    height: 100%;
   }
 
   .page-content {
-    min-height: 700px;
+    height: 100%;
     padding: 70px 22px 34px 38px;
   }
 
