@@ -36,7 +36,7 @@ a {
   align-items: center;
   justify-content: flex-start;
   gap: 16px;
-  padding: 30px 114px 38px 62px;
+  padding: 20px 114px 32px 62px;
   background:
     radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72), transparent 38%),
     #F1F1EF;
@@ -44,11 +44,11 @@ a {
 }
 
 .portfolio-heading {
-  width: min(1120px, calc(100vw - 176px));
+  width: min(1040px, calc(100vw - 200px));
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding: 0 0 9px 74px;
+  padding: 0 0 9px 50px;
 }
 
 .portfolio-heading-name {
@@ -68,8 +68,8 @@ a {
 
 .notebook-stage {
   position: relative;
-  width: min(1120px, calc(100vw - 176px));
-  min-height: 660px;
+  width: min(1040px, calc(100vw - 200px));
+  min-height: 570px;
   isolation: isolate;
 }
 
@@ -99,7 +99,7 @@ a {
 .notebook-page {
   position: relative;
   z-index: 3;
-  min-height: 660px;
+  min-height: 570px;
   border: 1px solid #E0E0E0;
   border-radius: 12px;
   overflow: hidden;
@@ -152,10 +152,10 @@ a:focus-visible {
 }
 
 .page-content {
-  min-height: 700px;
+  min-height: 570px;
   display: flex;
   flex-direction: column;
-  padding: 66px 72px 48px 74px;
+  padding: 56px 66px 40px 68px;
 }
 
 .page-body {
@@ -339,7 +339,7 @@ a:focus-visible {
 }
 
 .home-layout {
-  min-height: 536px;
+  min-height: 420px;
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
   align-items: center;
@@ -440,7 +440,7 @@ a:focus-visible {
 }
 
 .section-content {
-  min-height: 536px;
+  min-height: 460px;
   animation: pageFade 280ms ease-out;
 }
 
@@ -926,7 +926,7 @@ a:focus-visible {
 
   .page-content {
     min-height: 700px;
-    padding: 70px 22px 34px;
+    padding: 70px 22px 34px 38px;
   }
 
   .page-brand {
