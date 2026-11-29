@@ -69,7 +69,7 @@ a {
 .notebook-stage {
   position: relative;
   width: min(1040px, calc(100vw - 200px));
-  height: 740px;
+  height: 620px;
   isolation: isolate;
 }
 
@@ -155,7 +155,7 @@ a:focus-visible {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 56px 66px 40px 68px;
+  padding: 46px 66px 32px 68px;
 }
 
 .page-body {
@@ -318,7 +318,7 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   padding-bottom: 14px;
   border-bottom: 1px solid #E8E8E8;
 }
@@ -449,7 +449,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 38px;
-  row-gap: 20px;
+  row-gap: 14px;
 }
 
 .about-layout .section-heading {
@@ -530,7 +530,7 @@ a:focus-visible {
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 28px;
+  gap: 12px 28px;
 }
 
 .skill-category h3 {
@@ -836,7 +836,7 @@ a:focus-visible {
   .notebook-stage,
   .notebook-page,
   .page-content {
-    height: 860px;
+    height: 780px;
   }
 
   .notebook-stage {
@@ -844,7 +844,7 @@ a:focus-visible {
   }
 
   .page-content {
-    padding: 60px 48px 40px 58px;
+    padding: 52px 48px 32px 58px;
   }
 
   .divider-tabs {
@@ -913,7 +913,7 @@ a:focus-visible {
 
   .notebook-stage {
     width: 100%;
-    height: 1120px;
+    height: 1000px;
   }
 
   .notebook-stage::before,
