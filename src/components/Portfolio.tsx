@@ -59,7 +59,6 @@ export default function Portfolio() {
         <div className="home-layout">
           <div className="portrait-wrap">
             <img src={portrait} alt="Eleana Mita" className="portrait" />
-            <span className="annotation portrait-annotation">always exploring something new</span>
           </div>
 
           <div className="intro">
@@ -96,7 +95,6 @@ export default function Portfolio() {
         <div className="section-content about-layout">
           <header className="section-heading">
             <div>
-              <p className="section-kicker">A little context</p>
               <h1>About me</h1>
             </div>
             <span className="annotation">A little about me.</span>
@@ -147,7 +145,6 @@ export default function Portfolio() {
         <div className="section-content">
           <header className="section-heading">
             <div>
-              <p className="section-kicker">Selected work</p>
               <h1>Projects</h1>
             </div>
             <span className="annotation">Ideas become projects</span>
@@ -188,7 +185,6 @@ export default function Portfolio() {
         <div className="section-content">
           <header className="section-heading">
             <div className="work-experience">
-              <p className="section-kicker">Where I've contributed</p>
               <h1>Work Experience</h1>
             </div>
           </header>
@@ -246,7 +242,6 @@ export default function Portfolio() {
       <div className="section-content contact-layout">
         <header className="section-heading">
           <div>
-            <p className="section-kicker">Say hello</p>
             <h1>Let's connect</h1>
           </div>
         </header>
