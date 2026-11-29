@@ -298,7 +298,6 @@ export default function Portfolio() {
     <main className="portfolio-shell">
       <header className="portfolio-heading">
         <span className="portfolio-heading-name">Eleana Mita</span>
-        <span className="portfolio-heading-role">Software Development · Portfolio</span>
       </header>
       <div className="notebook-stage">
         <nav className="divider-tabs" aria-label="Portfolio sections">

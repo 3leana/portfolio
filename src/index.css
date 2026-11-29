@@ -7,7 +7,7 @@
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #282E28;
-  background: #F1F1EF;
+  background: #FFFFFF;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -37,9 +37,7 @@ a {
   justify-content: flex-start;
   gap: 1px;
   padding: 10px 114px 32px 62px;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72), transparent 38%),
-    #F1F1EF;
+  background: #FFFFFF;
   overflow-x: hidden;
 }
 
