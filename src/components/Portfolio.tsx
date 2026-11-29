@@ -232,7 +232,7 @@ export default function Portfolio() {
                   <ul className="experience-list">
                     <li>Contributed to a registration management portal supporting 300+ participants.</li>
                     <li>Helped replace manual Excel-based registration workflows.</li>
-                    <li>Contributed to delivery of the registration portal and marketing website.</li>
+                    <li>Contributed to the registration portal and marketing website.</li>
                   </ul>
                 </article>
               </div>

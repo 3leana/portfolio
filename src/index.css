@@ -70,6 +70,7 @@ a {
   position: relative;
   width: min(1040px, calc(100vw - 200px));
   height: 620px;
+  zoom: 0.9;
   isolation: isolate;
 }
 
@@ -103,9 +104,7 @@ a {
   border: 1px solid #E0E0E0;
   border-radius: 12px;
   overflow: hidden;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(232, 232, 232, 0.76) 32px),
-    #FFFFFF;
+  background: #FFFFFF;
   box-shadow:
     0 24px 55px rgba(83, 80, 73, 0.13),
     0 5px 16px rgba(83, 80, 73, 0.08);
@@ -175,7 +174,7 @@ a:focus-visible {
 
 .page-pagination::before {
   position: absolute;
-  top: -8px;
+  top: 2px;
   right: 0;
   left: 0;
   height: 1px;
@@ -184,6 +183,8 @@ a:focus-visible {
 }
 
 .page-pagination button {
+  position: relative;
+  top: -15px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -210,6 +211,8 @@ a:focus-visible {
 }
 
 .pagination-edge {
+  position: relative;
+  top: -15px;
   color: #B5B5B2;
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -486,6 +489,10 @@ a:focus-visible {
   font-size: 17px;
 }
 
+.education-block .entry-title {
+  margin-bottom: 2px;
+}
+
 .education-block h2 {
   max-width: none;
   font-size: clamp(14px, 1.8vw, 24px);
@@ -643,8 +650,8 @@ a:focus-visible {
 
 .experience-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 34px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 18px;
 }
 
 .timeline-entry {
@@ -658,7 +665,7 @@ a:focus-visible {
 }
 
 .hackathon-entry > div:first-child {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hackathon-entry h2 {
@@ -682,7 +689,7 @@ a:focus-visible {
 }
 
 .role-entry + .role-entry {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .role-marker {
@@ -735,8 +742,9 @@ a:focus-visible {
 }
 
 .experience-list li {
-  font-size: 12px;
-  margin-bottom: 9px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  margin-bottom: 6px;
 }
 
 .contact-layout {
@@ -885,7 +893,7 @@ a:focus-visible {
   }
 
   .experience-columns {
-    gap: 22px;
+    gap: 14px;
   }
 }
 
