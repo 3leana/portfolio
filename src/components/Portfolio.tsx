@@ -62,7 +62,6 @@ export default function Portfolio() {
           </div>
 
           <div className="intro">
-            <p className="section-kicker">Software Development Student</p>
             <button className="name-button" onClick={() => setActiveSection('home')} aria-label="Return to introduction">
               Eleana Mita
             </button>
