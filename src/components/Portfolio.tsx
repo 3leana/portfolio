@@ -30,7 +30,7 @@ const projects = [
     link: 'https://github.com/3leana/receipt-checker',
     demo: 'https://receiptchecker.dev',
     impact: [
-      'Split the work so the AI only reads the receipt and plain code checks the math, tax rate, dates and duplicates, which keeps results exact and repeatable.',
+      'Implemented a pipeline that separates LLM extraction from rule-based validation, so every flag is deterministic and repeatable, with per-run latency and token cost tracked and displayed.',
       'Measured every change against a 43-receipt answer key, reaching about 95 to 98% fully correct and cutting hidden-instruction attacks that worked from 4 of 12 to 0 of 12.',
       'Deployed on AWS Lambda with a custom domain, spending caps and a kill switch, with GitHub Actions testing and deploying on every push.',
     ],
