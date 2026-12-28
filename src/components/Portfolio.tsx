@@ -23,15 +23,16 @@ const skills = {
 
 const projects = [
   {
-    title: 'ChefAI - AI-Powered Recipe Recommendation Chatbot',
-    date: 'March 2025',
-    description: 'An AI-powered application that generates personalized recipe suggestions based on ingredients provided through conversational interaction.',
-    tech: ['React', 'Node.js', 'Express', 'OpenAI API', 'JavaScript', 'CSS'],
-    link: 'https://github.com/snehamrzn/chef-ai',
+    title: 'Receipt Checker - AI Receipt Reader with Rule-Based Checks',
+    date: 'December 2026',
+    description: "A web tool that reads receipts from pasted text or photos, extracts the vendor, date and amounts, and flags the ones that don't add up.",
+    tech: ['Python', 'FastAPI', 'Claude API', 'AWS Lambda', 'GitHub Actions', 'JavaScript'],
+    link: 'https://github.com/3leana/receipt-checker',
+    demo: 'https://receiptchecker.dev',
     impact: [
-      'Delivered an end-to-end AI-powered application in a hackathon environment.',
-      'Improved usability through interactive recipe cards and dynamic filtering.',
-      'Demonstrated practical integration of LLMs into a consumer-facing web app.',
+      'Split the work so the AI only reads the receipt and plain code checks the math, tax rate, dates and duplicates, which keeps results exact and repeatable.',
+      'Measured every change against a 43-receipt answer key, reaching about 95 to 98% fully correct and cutting hidden-instruction attacks that worked from 4 of 12 to 0 of 12.',
+      'Deployed on AWS Lambda with a custom domain, spending caps and a kill switch, with GitHub Actions testing and deploying on every push.',
     ],
   },
   {
@@ -154,11 +155,19 @@ export default function Portfolio() {
               <article className="project-card" key={project.title}>
                 <div className="project-card-heading">
                   <p className="entry-meta">{project.date}</p>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>
-                    <Github size={17} aria-hidden="true" />
-                    <span>GitHub</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
+                  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} on GitHub`}>
+                      <Github size={17} aria-hidden="true" />
+                      <span>GitHub</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                    {'demo' in project && project.demo ? (
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open the live demo of ${project.title}`}>
+                        <ExternalLink size={17} aria-hidden="true" />
+                        <span>Live demo</span>
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
                 <h2>{project.title}</h2>
                 <p className="project-description">{project.description}</p>
